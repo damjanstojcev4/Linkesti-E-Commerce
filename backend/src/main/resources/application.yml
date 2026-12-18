@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: linkesti-backend
+  datasource:
+    url: ${LINKESTI_DB_URL:jdbc:postgresql://localhost:5432/linkesti}
+    username: ${LINKESTI_DB_USER:linkesti}
+    password: ${LINKESTI_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true

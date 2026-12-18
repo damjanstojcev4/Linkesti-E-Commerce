@@ -1,0 +1,41 @@
+name: Backend verification
+on:
+  push:
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: linkesti_test
+          POSTGRES_USER: linkesti_test
+          POSTGRES_PASSWORD: test-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U linkesti_test -d linkesti_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LINKESTI_TEST_DB_URL: jdbc:postgresql://localhost:5432/linkesti_test
+      LINKESTI_TEST_DB_USER: linkesti_test
+      LINKESTI_TEST_DB_PASSWORD: test-only
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Verify backend against disposable PostgreSQL
+        run: mvn --batch-mode --no-transfer-progress verify
