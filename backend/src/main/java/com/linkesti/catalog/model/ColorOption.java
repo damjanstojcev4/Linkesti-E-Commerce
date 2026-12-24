@@ -24,11 +24,17 @@ public class ColorOption extends BaseEntity {
 
     public ColorOption(String code, String nameMk, String nameEn, String hexCode) {
         this.code = DomainValues.code(code, 48, "Color code");
-        this.nameMk = DomainValues.requiredText(nameMk, 80, "Macedonian color name");
-        this.nameEn = DomainValues.optionalText(nameEn, 80, "English color name");
+        update(nameMk, nameEn, hexCode);
+    }
+
+    public void update(String nameMk, String nameEn, String hexCode) {
+        String nextMk = DomainValues.requiredText(nameMk, 80, "Macedonian color name");
+        String nextEn = DomainValues.optionalText(nameEn, 80, "English color name");
         if (hexCode != null && !hexCode.matches("#[0-9a-fA-F]{6}")) {
             throw new IllegalArgumentException("Color hex code must be #RRGGBB");
         }
+        this.nameMk = nextMk;
+        this.nameEn = nextEn;
         this.hexCode = hexCode == null ? null : hexCode.toUpperCase(Locale.ROOT);
     }
 

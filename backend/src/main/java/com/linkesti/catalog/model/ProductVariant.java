@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
+@org.hibernate.annotations.DynamicUpdate
 @Table(name = "product_variants", indexes = {
         @Index(name = "idx_variants_old_sku", columnList = "old_sku"),
         @Index(name = "idx_variants_product", columnList = "product_id")
