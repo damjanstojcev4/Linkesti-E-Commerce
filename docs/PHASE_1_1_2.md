@@ -6,9 +6,9 @@ This phase delivers the Java 21 / Spring Boot 4.1.4 backend skeleton, Jakarta Pe
 
 - Category 1:N Product; Category can have a parent. Translation records support MK and EN.
 - Product stores unique model code, optional non-unique old SKU, and a single MKD price as an exact decimal. It begins as a draft.
-- Product 1:N ProductVariant. Each variant has a unique new SKU, optional legacy SKU and optional barcode.
+- Product 1:N ProductVariant. Each variant has a unique new SKU and an optional legacy SKU under the updated [1.1.3 scope](PHASE_1_1_3.md).
 - Size and color are independently optional or required/forbidden by category. Stock belongs to a variant, never disconnected size/color rows. Use a single dimensionless variant for a product with neither size nor color. PostgreSQL prevents duplicates even with null dimensions.
-- ProductVariant 1:N InventoryBalance, one row per location. The first location will represent the physical stock shared by online and shop sales.
+- ProductVariant 1:N InventoryBalance, one row per location. Physical-store synchronization remains undecided.
 - InventoryBalance 1:N InventoryMovement. On-hand minus reserved equals available. Opening stock, receipts, sales, reservation, release, dispatch, inspected return and adjustments produce movement records. Hibernate optimistic locking exists on balances.
 
 ## Decisions pending business approval

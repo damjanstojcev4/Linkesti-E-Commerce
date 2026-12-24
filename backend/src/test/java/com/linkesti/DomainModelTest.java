@@ -18,31 +18,31 @@ class DomainModelTest {
     void suitsRequireSizeAndColorAndShareProductPrice() {
         var category = new Category("suits", DimensionPolicy.REQUIRED, DimensionPolicy.REQUIRED, null);
         var product = new Product(category, "LNK-100", "4582", new BigDecimal("12990"));
-        var first = new ProductVariant(product, "LNK-100-N-50", "4582", "001234", size50, navy);
-        var second = new ProductVariant(product, "LNK-100-N-52", "4582", null,
+        var first = new ProductVariant(product, "LNK-100-N-50", "4582", size50, navy);
+        var second = new ProductVariant(product, "LNK-100-N-52", "4582",
                 new SizeOption("EU-SUIT", "52", "52"), navy);
         assertEquals(first.getOldSku(), second.getOldSku());
-        assertEquals("001234", first.getBarcode());
+        assertEquals("LNK-100-N-50", first.getSku());
         assertEquals(new BigDecimal("12990.00"), first.getPriceMkd());
         product.changePrice(new BigDecimal("11990.50"));
         assertEquals(first.getPriceMkd(), second.getPriceMkd());
         assertThrows(IllegalArgumentException.class,
-                () -> new ProductVariant(product, "LNK-100-N", null, null, null, navy));
+                () -> new ProductVariant(product, "LNK-100-N", null, null, navy));
         assertThrows(IllegalArgumentException.class,
-                () -> new ProductVariant(product, "LNK-100-50", null, null, size50, null));
+                () -> new ProductVariant(product, "LNK-100-50", null, size50, null));
     }
 
     @Test
     void accessoriesCanHaveColorOnlyOrNoDimensions() {
         var category = new Category("accessories", DimensionPolicy.FORBIDDEN, DimensionPolicy.OPTIONAL, null);
         var tie = new Product(category, "TIE-1", "671", new BigDecimal("1490"));
-        var variant = new ProductVariant(tie, "TIE-1-N", "671", null, null, navy);
+        var variant = new ProductVariant(tie, "TIE-1-N", "671", null, navy);
         assertNull(variant.getSize());
         assertSame(navy, variant.getColor());
         var clip = new Product(category, "CLIP-1", null, new BigDecimal("990"));
-        assertNull(new ProductVariant(clip, "CLIP-1", null, null, null, null).getColor());
+        assertNull(new ProductVariant(clip, "CLIP-1", null, null, null).getColor());
         assertThrows(IllegalArgumentException.class,
-                () -> new ProductVariant(tie, "INVALID", null, null, size50, navy));
+                () -> new ProductVariant(tie, "INVALID", null, size50, navy));
     }
 
     @Test
@@ -99,7 +99,7 @@ class DomainModelTest {
     private InventoryBalance balance() {
         var category = new Category("ties", DimensionPolicy.FORBIDDEN, DimensionPolicy.OPTIONAL, null);
         var product = new Product(category, "TIE-1", "671", new BigDecimal("1490"));
-        var variant = new ProductVariant(product, "TIE-1-N", "671", null, null, navy);
+        var variant = new ProductVariant(product, "TIE-1-N", "671", null, navy);
         return new InventoryBalance(variant, new InventoryLocation("BITOLA", "Bitola store"));
     }
 }

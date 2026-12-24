@@ -23,9 +23,6 @@ public class ProductVariant extends BaseEntity {
     @Column(name = "old_sku", length = 128)
     private String oldSku;
 
-    @Column(unique = true, length = 64)
-    private String barcode;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "size_id", updatable = false)
     private SizeOption size;
@@ -39,7 +36,7 @@ public class ProductVariant extends BaseEntity {
 
     protected ProductVariant() {}
 
-    public ProductVariant(Product product, String sku, String oldSku, String barcode,
+    public ProductVariant(Product product, String sku, String oldSku,
                           SizeOption size, ColorOption color) {
         this.product = Objects.requireNonNull(product, "Product");
         this.sku = DomainValues.code(sku, 80, "SKU");
@@ -47,15 +44,10 @@ public class ProductVariant extends BaseEntity {
         this.size = size;
         this.color = color;
         changeOldSku(oldSku);
-        changeBarcode(barcode);
     }
 
     public void changeOldSku(String oldSku) {
         this.oldSku = DomainValues.optionalText(oldSku, 128, "Old SKU");
-    }
-
-    public void changeBarcode(String barcode) {
-        this.barcode = DomainValues.optionalText(barcode, 64, "Barcode");
     }
 
     public void archive() { active = false; }
@@ -63,7 +55,6 @@ public class ProductVariant extends BaseEntity {
     public Product getProduct() { return product; }
     public String getSku() { return sku; }
     public String getOldSku() { return oldSku; }
-    public String getBarcode() { return barcode; }
     public SizeOption getSize() { return size; }
     public ColorOption getColor() { return color; }
     public boolean isActive() { return active; }
