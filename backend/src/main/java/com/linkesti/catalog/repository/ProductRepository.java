@@ -9,6 +9,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ProductRepository extends EntityRepository<Product> {
+    void flush();
+
+    Page<Product> findAll(Pageable pageable);
+
     Optional<Product> findByModelCode(String modelCode);
 
     Page<Product> findByOldSkuOrderByModelCodeAsc(String oldSku, Pageable pageable);

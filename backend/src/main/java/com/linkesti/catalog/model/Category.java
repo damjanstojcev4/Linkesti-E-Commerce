@@ -32,6 +32,10 @@ public class Category extends BaseEntity {
         this.parent = parent;
     }
 
+    public void changeParent(Category parent) {
+        this.parent = parent;
+    }
+
     void validateDimensions(SizeOption size, ColorOption color) {
         sizePolicy.validate(size, "Size");
         colorPolicy.validate(color, "Color");

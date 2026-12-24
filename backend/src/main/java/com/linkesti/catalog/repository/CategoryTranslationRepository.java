@@ -8,6 +8,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface CategoryTranslationRepository extends EntityRepository<CategoryTranslation> {
+    void flush();
+
     Optional<CategoryTranslation> findByCategory_IdAndLanguage(UUID categoryId, Language language);
 
     Optional<CategoryTranslation> findByLanguageAndSlug(Language language, String slug);

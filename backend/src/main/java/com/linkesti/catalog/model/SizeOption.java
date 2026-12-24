@@ -22,6 +22,10 @@ public class SizeOption extends BaseEntity {
     public SizeOption(String system, String code, String label) {
         this.system = DomainValues.code(system, 40, "Size system");
         this.code = DomainValues.code(code, 32, "Size code");
+        relabel(label);
+    }
+
+    public void relabel(String label) {
         this.label = DomainValues.requiredText(label, 64, "Size label");
     }
 

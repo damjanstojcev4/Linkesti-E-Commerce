@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
+@org.hibernate.annotations.DynamicUpdate
 @Table(name = "products", indexes = @Index(name = "idx_products_old_sku", columnList = "old_sku"))
 public class Product extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
